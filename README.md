@@ -2,9 +2,56 @@
 
 **Shorten the link. See the bigger picture.** A full-stack URL shortener and interactive architecture walkthrough by **Sousheel Reddy Lachagari**.
 
+**[Open the live application](https://linklens-sousheel.onrender.com/)** · **[Visit my portfolio](https://sousheel-portfolio.vercel.app/)**
+
 Java 21 · Spring Boot 4.0.9 · Maven · PostgreSQL 17 · Redis · React 19 · TypeScript · Vite · Docker · Nginx
 
-The application persists immutable mappings, redirects through cache-aside reads, enforces expiration and shared creation limits, and explains its actual design. Educational animations are labeled simulations. Hosting is prepared for **one Render Docker web service + Neon + Upstash**. There are no invented performance numbers. See [verification results](docs/verification.md) for what was actually run and remaining limitations.
+The application persists immutable mappings, redirects through cache-aside reads, enforces expiration and shared creation limits, and explains its actual design. Educational animations are labeled simulations. It is hosted on **Render Free + Neon Free PostgreSQL + Upstash Free Redis**. There are no invented performance numbers. See [verification results](docs/verification.md) for what was actually run and remaining limitations.
+
+> Free hosting note: the Render instance sleeps after inactivity. Opening the site can take a few minutes after a cold start, and an initial link-creation request may need a retry. Free-tier quotas apply.
+
+## What this project does
+
+Paste a long HTTP or HTTPS URL, optionally choose an expiration, and receive a short link you can copy and share. Opening that link redirects the visitor to the original destination. The website also explains the backend through architecture diagrams and interactive request-flow simulations.
+
+- **Persistent links:** PostgreSQL stores the short code, destination, creation time, and optional expiration. Links survive application redeployments.
+- **Fast repeated lookups:** Redis caches valid mappings. A cache miss reads PostgreSQL and populates Redis; cache lifetime never exceeds the link's remaining lifetime.
+- **Safe code generation:** Java generates eight-character Base62 codes with `SecureRandom`. A database uniqueness constraint and up to five transaction-safe attempts handle collisions.
+- **Shared creation limits:** Redis atomically tracks creation counters. The configured default is 20 creations per minute per derived client identity. Hosted proxy IPs can group visitors into a shared quota.
+- **Explicit errors:** Invalid input returns 400, unknown codes 404, expired links 410, exhausted creation quotas 429, and unavailable required services 503.
+
+## Hosted architecture
+
+One Docker container on Render runs Spring Boot, serves the built React files, and handles API requests and redirects. React executes in the visitor's browser. Neon PostgreSQL is the durable source of truth; Upstash Redis provides caching and creation counters. The application connects to both managed data services using TLS.
+
+![Hosted architecture: browser, Render Spring Boot and React, Neon PostgreSQL, and Upstash Redis](frontend/public/diagrams/hosted-architecture.png)
+
+The diagram groups the React files with the container because they are packaged and served there; the interactive React interface runs in the browser. The hosted service has **one application instance**. The separate local Docker Compose setup demonstrates **two Spring Boot instances behind Nginx**, sharing PostgreSQL and Redis.
+
+## How a short link is created
+
+1. The React form sends the destination and optional expiration to `POST /api/urls`.
+2. Spring Boot validates the URL and expiration, then checks the shared Redis creation limit.
+3. Java generates a random code and attempts to save the mapping in PostgreSQL. A unique-code collision triggers a bounded retry in a new transaction.
+4. The API returns `201 Created` with the short URL, and React displays it with copy and open controls.
+
+![Short-link creation flowchart showing input, rate limits, code generation, database persistence, and results](frontend/public/diagrams/short-link-flow.png)
+
+**Diagram clarification:** the supplied flowchart shows the rate-limit decision before input validation. The implementation validates first, as described above. If Redis cannot enforce the creation limit, the API returns 503 rather than allowing unlimited creation.
+
+## How a short link redirects
+
+`GET /s/{code}` checks Redis first. On a miss, the app reads PostgreSQL and caches a valid mapping. It checks expiration on both paths, then returns `302 Found` with the destination in the `Location` header and `Cache-Control: no-store`. If the cache is unavailable, bounded database fallbacks can still serve redirects; this differs from creation, which requires the Redis limiter.
+
+## Project documentation
+
+| Guide | Contents |
+| --- | --- |
+| [Architecture](docs/architecture.md) | Design decisions, correctness, and failure behavior |
+| [Deployment](docs/deployment.md) | Render, Neon, Upstash, TLS, and hosted settings |
+| [Environment variables](docs/environment.md) | Configuration reference |
+| [Verification](docs/verification.md) | Completed checks and remaining limitations |
+| [Interview walkthrough](docs/interview.md) | How to explain the engineering decisions |
 
 ## Start with Docker
 
