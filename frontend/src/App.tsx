@@ -175,6 +175,10 @@ export default function App() {
       <main>
         <section className="hero" id="shorten">
           <div className="hero-copy">
+            <div className="creator-intro">
+              <span>Made by <strong>Sousheel Reddy</strong></span>
+              <a href="https://sousheel-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">Visit my portfolio ↗</a>
+            </div>
             <div className="eyebrow">
               <span className="tiny-line" /> A SMALL LINK. A COMPLETE SYSTEM.
             </div>
@@ -454,6 +458,30 @@ export default function App() {
                 can route around a failed instance; in-flight requests may fail.
               </p>
             </article>
+          </div>
+          <div className="working-diagrams">
+            <figure className="panel working-diagram">
+              <figcaption>
+                <h3>How the hosted system fits together</h3>
+                <p>Render runs one Docker container with Spring Boot. It delivers the React files to your browser and handles API requests. Neon PostgreSQL stores each short code and its destination; Upstash Redis caches lookups and tracks creation limits.</p>
+                <p>The React files are packaged in the container, but the React interface runs in your browser.</p>
+              </figcaption>
+              <a className="diagram-image-link" href="/diagrams/hosted-architecture.png" target="_blank" rel="noopener noreferrer" aria-label="Open hosted architecture diagram at full size">
+                <img src="/diagrams/hosted-architecture.png" alt="Browser connects to Spring Boot on Render, which serves React files and connects to Neon PostgreSQL and Upstash Redis." width="1012" height="1414" loading="lazy" />
+                <span>Open full-size diagram ↗</span>
+              </a>
+            </figure>
+            <figure className="panel working-diagram">
+              <figcaption>
+                <h3>From a long URL to a short link</h3>
+                <p>The form sends POST /api/urls. Spring Boot checks the URL and expiration, applies the shared Redis rate limit, and generates a random short code. PostgreSQL enforces unique codes; a collision triggers a bounded retry. A successful save returns the short URL for you to copy.</p>
+                <p>Reading the flowchart: the implementation validates input before checking the rate limit. Invalid input returns 400, the creation limit returns 429, and an unavailable rate limiter returns 503.</p>
+              </figcaption>
+              <a className="diagram-image-link" href="/diagrams/short-link-flow.png" target="_blank" rel="noopener noreferrer" aria-label="Open short-link creation flowchart at full size">
+                <img src="/diagrams/short-link-flow.png" alt="Short-link creation flow from the React form through validation, Redis limits, code generation, PostgreSQL persistence and a copyable result, including error and collision paths." width="1912" height="1640" loading="lazy" />
+                <span>Open full-size diagram ↗</span>
+              </a>
+            </figure>
           </div>
           <div className="concepts">
             <div>

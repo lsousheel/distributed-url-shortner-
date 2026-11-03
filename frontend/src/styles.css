@@ -1014,6 +1014,46 @@ footer > a:last-child {
   }
 }
 /* Readability and contrast refinements. */
+.creator-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  margin-bottom: 26px;
+  font-size: 14px;
+}
+.creator-intro a, .diagram-image-link span {
+  color: #315f60;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.working-diagrams {
+  display: grid;
+  gap: 28px;
+  margin-top: 32px;
+}
+.working-diagram {
+  margin: 0;
+  padding: clamp(18px, 4vw, 36px);
+}
+.working-diagram figcaption {
+  max-width: 800px;
+  margin-bottom: 24px;
+}
+.working-diagram h3 { margin: 0 0 12px; font-size: 22px; }
+.working-diagram p { font-size: 15px; line-height: 1.7; color: #526a75; }
+.diagram-image-link { display: block; text-align: center; }
+.diagram-image-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 1000px;
+  margin: 0 auto 16px;
+  border: 1px solid #dce5e8;
+  border-radius: 12px;
+}
+.working-diagram:first-child img { max-width: 620px; }
+.diagram-image-link span { display: inline-block; padding: 10px; font-size: 14px; }
 .notes-grid p, .concepts p, .architecture-card > p, .benchmark p {
   font-size: 12px;
 }
