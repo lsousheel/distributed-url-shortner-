@@ -1,6 +1,6 @@
 # Render + Neon + Upstash deployment
 
-Deployment is prepared, not performed. No provider accounts or credentials were supplied. No paid resources have been created. Use a GitHub repository you control and the free plans explicitly; stop if a provider requires billing or a paid upgrade.
+Deployed on November 3, 2026 at https://linklens-sousheel.onrender.com using Render Free, Neon Free, and Upstash Free. No paid resources have been created. The current service uses the public Git repository URL and manual deploys; dashboard environment variables are the source of truth for its secrets. Use a GitHub repository you control and the free plans explicitly; stop if a provider requires billing or a paid upgrade.
 
 ## 1. Prepare GitHub
 
@@ -65,3 +65,8 @@ Reviewed November 3, 2026; provider quotas can change, so recheck the console be
 - [Spring Boot 4.0 requirements](https://docs.spring.io/spring-boot/4.0/system-requirements.html): chosen stable 4.0.9 supports Java 21/Maven 3.9.11. [PostgreSQL version policy](https://www.postgresql.org/support/versioning/): the pinned 17 line is supported. [Vite guide](https://vite.dev/guide/) covers the build tool's Node requirements; the build uses pinned Node 24.15.0.
 
 Render and Neon can both cold-start. Default Redis timeouts favor predictable failure over waiting indefinitely; regional network conditions may require measured tuning. No measured startup latency, throughput or hosted availability is claimed.
+
+
+## Current hosted settings
+
+Redis timeouts are overridden in Render with SPRING_DATA_REDIS_CONNECT_TIMEOUT=5s and SPRING_DATA_REDIS_TIMEOUT=3s for free compute. Initial requests after a cold start may need a retry. The free web instance sleeps when idle. Health, short-link creation, and 302 redirects were verified over public HTTPS.

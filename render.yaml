@@ -26,6 +26,10 @@ services:
         sync: false
       - key: REDIS_TLS
         value: "true"
+      - key: SPRING_DATA_REDIS_CONNECT_TIMEOUT
+        value: "5s"
+      - key: SPRING_DATA_REDIS_TIMEOUT
+        value: "3s"
       - key: RATE_KEY_SECRET
         generateValue: true
       - key: TRUSTED_PROXIES

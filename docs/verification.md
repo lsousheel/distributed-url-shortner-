@@ -38,7 +38,7 @@ This opt-in expects a dedicated `linklens_test` PostgreSQL database on localhost
 ## Unverified / blocked
 
 - **GitHub Actions**: workflow written, not run on GitHub because no remote repository/account was configured.
-- **Managed TLS/provider deployment**: configuration and current official docs reviewed, but no Render/Neon/Upstash account connection was provisioned. Hosted proxy trust configuration remains an operator step.
+- **Managed TLS/provider deployment**: Render Free deployed with Neon PostgreSQL 17 and Upstash Free over verified TLS. Public health, short-link creation, and 302 Location/no-store headers passed. Hosted proxy trust configuration remains an operator step.
 - **Benchmarks**: not run. No RPS, latency reduction, production traffic or cache hit-rate result is claimed. See `load-tests/README.md`.
 
-Docker Desktop and WSL were installed and the container checks above passed after restarting Windows. Remaining deployment work: connect GitHub/Render/Neon accounts, configure free Upstash Redis, publish the repository, and follow `deployment.md` to verify the hosted release. Do not interpret prepared configuration as a successful deployment. Optional benchmarks are deferred to prioritize the user's free public hosting goal.
+Docker Desktop and WSL were installed and the container checks above passed after restarting Windows. Public deployment: https://linklens-sousheel.onrender.com. Repository published under lsousheel/distributed-url-shortner-. Free-instance cold starts can be slow and initial creation may require retry. Optional benchmarks are deferred to prioritize the user's free public hosting goal.

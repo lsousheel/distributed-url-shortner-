@@ -400,7 +400,7 @@ export default function App() {
               <div className="card-title">
                 <span className="mini-icon">☁</span>
                 <h3>Hosted demo</h3>
-                <span className="pill">Deployment prepared</span>
+                <span className="pill">Single app instance</span>
               </div>
               <div className="diagram">
                 <div className="diagram-node">
@@ -488,7 +488,7 @@ export default function App() {
             </h2>
             <p>By Sousheel Reddy Lachagari</p>
             <span className="status-label">
-              Source implemented · hosting setup required
+              Full-stack application · free cloud hosting
             </span>
           </div>
           <div className="notes-grid">
