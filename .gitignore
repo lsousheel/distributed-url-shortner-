@@ -1,0 +1,13 @@
+.tools/
+node_modules/
+dist/
+target/
+.env
+.env.*
+!.env.example
+playwright-report/
+test-results/
+*.log
+load-tests/codes.json
+load-tests/*results*.json
+.local/

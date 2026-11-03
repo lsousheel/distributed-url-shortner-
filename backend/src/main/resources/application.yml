@@ -1,0 +1,54 @@
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: none
+  tomcat:
+    threads:
+      max: 80
+  error:
+    include-message: never
+    include-stacktrace: never
+spring:
+  application:
+    name: linklens
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/linklens}
+    username: ${DATABASE_USER:linklens}
+    password: ${DATABASE_PASSWORD:local-only-password}
+    hikari:
+      maximum-pool-size: 8
+      connection-timeout: 3000
+      connection-init-sql: SET statement_timeout = 3000
+      data-source-properties:
+        socketTimeout: 5
+        connectTimeout: 5
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      username: ${REDIS_USERNAME:default}
+      password: ${REDIS_PASSWORD:}
+      ssl:
+        enabled: ${REDIS_TLS:false}
+      connect-timeout: 500ms
+      timeout: 300ms
+logging:
+  level:
+    org.hibernate.orm.jdbc.error: OFF
+    org.hibernate.engine.jdbc.spi.SqlExceptionHelper: OFF
+linklens:
+  public-base-url: ${PUBLIC_BASE_URL:http://localhost:8080}
+  cache-enabled: ${CACHE_ENABLED:true}
+  cache-ttl: ${CACHE_TTL:PT10M}
+  fallback-concurrency: ${FALLBACK_CONCURRENCY:8}
+  rate-limit: ${RATE_LIMIT:20}
+  rate-window: ${RATE_WINDOW:PT1M}
+  rate-key-secret: ${RATE_KEY_SECRET:local-development-only-change-before-hosting}
+  trusted-proxies: ${TRUSTED_PROXIES:}
